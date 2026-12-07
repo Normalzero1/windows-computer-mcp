@@ -2,9 +2,34 @@
 
 Control Windows applications and a dedicated Chromium browser through MCP, with a local web console for approving clients and managing exclusive access.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Status: Preview](https://img.shields.io/badge/status-preview-orange.svg)](CHANGELOG.md)
+![Python: 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-blue.svg)
+
 **0.4.5 Preview · Windows Server 2022 Desktop Experience / Windows 11 x64**
 
-[한국어 안내](README.ko.md) · [Operations](docs/operations.md) · [Build from source](docs/build.md) · [Agent control guide](docs/agent-control-guide.md) · [Changes](CHANGELOG.md)
+[한국어 안내](README.ko.md) · [Quickstart](docs/quickstart.md) · [Troubleshooting](docs/troubleshooting.md) · [Tools](docs/tools.md) · [Build](docs/build.md) · [Changes](CHANGELOG.md)
+
+## What goes where?
+
+| Component | Runs on | Purpose |
+| --- | --- | --- |
+| MCP server and tray/web console | The Windows PC to be controlled | Approval, desktop/browser tools and exclusive access |
+| Claude Code or Codex | Your Agent PC | Connect to the server and request work |
+| WindowsComputerBridge (HTTP compatibility) | Your Agent PC | Translate local stdio to remote HTTP; browser enrollment |
+| Optional FHD session keeper | A separate logged-in Windows PC | Keep a 1920×1080 RDP desktop connected to the server |
+
+For Tailscale HTTPS, start with direct client connections. Choose the bridge when HTTP compatibility is needed. [Quickstart](docs/quickstart.md) walks through the server and client steps separately.
+
+```mermaid
+flowchart LR
+    Agent[Claude Code / Codex] --> Login[Browser nickname request]
+    Login --> Approval[Server console approval]
+    Approval --> Acquire[Acquire exclusive control]
+    Acquire --> Desktop[Windows desktop / Chromium]
+    Desktop --> Release[Release control]
+```
 
 ## Features
 
@@ -66,6 +91,22 @@ For HTTP-only servers, use the local stdio bridge and browser enrollment. Instal
 Python 3.12.14, MCP Python SDK, Starlette/Uvicorn, Playwright, pywinauto, pywin32, Pillow and psutil. Versions and artifact hashes are pinned in `uv.lock` and `deploy/bootstrap-manifest.json`.
 
 Windows desktop control requires a logged-in, unlocked interactive desktop. RDP is one way to provide it; an available console desktop also works. This server does not bypass Windows lock screens or UAC. Browser headless mode works separately.
+
+## Try a first task
+
+After approval and remote use ON, ask your Agent:
+
+> Acquire control of the Windows computer, list its visible windows, then release control and report what you found.
+
+For input or observations beyond the status tools, ownership must belong to the current MCP session. If the server is OFF or another session owns it, the Agent should stop and report that state. See the [Agent guide](docs/agent-control-guide.md) and [tool catalog](docs/tools.md).
+
+## Documentation and contributing
+
+- [Operations](docs/operations.md): network ranges, startup, credentials, desktop sessions and updates.
+- [Troubleshooting](docs/troubleshooting.md): missing bridge files, OAuth, forbidden requests and unavailable desktops.
+- [Validation](docs/validation.md): checks run for this preview and their limits.
+- [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+- [Reference projects](docs/reference-projects.md): eight upstream repositories consulted for documentation organization.
 
 ## License
 

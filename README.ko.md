@@ -2,9 +2,25 @@
 
 Windows 앱과 전용 Chromium을 MCP로 조작하는 서버입니다. 로컬 웹 콘솔에서 닉네임 신청 승인, 접속 허용 범위, 독점 사용권과 원격 사용 스위치를 관리합니다.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Status: Preview](https://img.shields.io/badge/status-preview-orange.svg)](CHANGELOG.md)
+![Python: 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-blue.svg)
+
 **0.4.5 Preview · Windows Server 2022 Desktop Experience / Windows 11 x64**
 
-[English](README.md) · [운영 안내](docs/operations.md) · [소스 빌드](docs/build.md) · [AI 사용 가이드](docs/agent-control-guide.md)
+[English](README.md) · [빠른 시작](docs/quickstart.md) · [문제 해결](docs/troubleshooting.md) · [도구 목록](docs/tools.md) · [소스 빌드](docs/build.md)
+
+## 어떤 PC에 무엇을 설치하나요?
+
+| 구성 요소 | 실행하는 PC | 역할 |
+| --- | --- | --- |
+| MCP 서버·트레이·웹 콘솔 | 조작할 Windows PC | 접속 승인, 화면·브라우저 도구, 독점 사용권 |
+| Claude Code / Codex | AI를 실행할 PC | 서버에 접속하여 작업 요청 |
+| HTTP 호환 브리지 | AI를 실행할 PC | 로컬 stdio와 원격 HTTP 연결 중계 |
+| 선택 기능: FHD 세션 유지 | 로그인된 별도 Windows PC | 서버의 1920×1080 RDP 데스크톱 연결 유지 |
+
+Tailscale HTTPS 서버는 **직접 연결**부터 사용하세요. HTTP 호환이 필요할 때 브리지를 선택합니다. [빠른 시작](docs/quickstart.md)에 서버 설정과 AI 등록을 나누어 설명했습니다.
 
 ## 재부팅 후 ON/OFF 복원
 
@@ -70,3 +86,19 @@ RDP는 사용 가능한 Windows 데스크톱을 제공하는 한 방법입니다
 Python 3.12.14와 고정된 `uv.lock`을 사용합니다. `uv sync --frozen`, `uv run playwright install chromium`, `uv run pytest -q -rs`로 개발 환경을 확인합니다. 실제 데스크톱·관리자 설치 수명주기 검사는 별도 실행 조건이 있습니다.
 
 프로젝트 코드는 MIT 라이선스입니다. 의존성은 각자의 라이선스를 따릅니다. 빌드 결과 재배포 시 `scripts/collect-notices.py`로 고지를 포함하세요.
+
+## 처음 요청해 볼 작업
+
+연결 승인 후 서버의 원격 사용을 ON으로 바꾸고 AI에게 다음을 요청하세요.
+
+> Windows 컴퓨터의 제어권을 얻고 현재 열린 창 목록을 확인한 다음, 제어권을 반납하고 결과를 알려줘.
+
+OFF이거나 다른 세션이 사용 중이면 AI는 작업을 멈추고 상태를 알려야 합니다. [AI 사용 가이드](docs/agent-control-guide.md)와 [도구 목록](docs/tools.md)을 참고하세요.
+
+## 추가 안내
+
+- [운영](docs/operations.md): 시작·재부팅, 네트워크, 승인·인증 정보, RDP, 업데이트
+- [문제 해결](docs/troubleshooting.md): 실행 파일 없음, OAuth, 403, 화면 사용 불가
+- [검증 기록](docs/validation.md): 이번 Preview에서 확인한 범위와 미확인 항목
+- [기여 방법](CONTRIBUTING.md) · [보안 제보](SECURITY.md)
+- [참고 프로젝트 8개](docs/reference-projects.md): README와 안내 문서의 구성에 참고한 원본 저장소

@@ -9,7 +9,7 @@ import tomllib
 import zipfile
 
 PRODUCT = 'windows-computer-mcp'
-ROOT_FILES = {'pyproject.toml', 'uv.lock', '.python-version', 'README.ko.md', 'README.md', 'CHANGELOG.md', 'LICENSE', 'NOTICE', '.gitignore', '.gitattributes'}
+ROOT_FILES = {'pyproject.toml', 'uv.lock', '.python-version', 'README.ko.md', 'README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'LICENSE', 'NOTICE', '.gitignore', '.gitattributes'}
 SUFFIXES = {'src': {'.py', '.html', '.css', '.js'}, 'scripts': {'.ps1', '.py'}, 'config': {'.json'},
             'deploy': {'.json', '.nsi'}, 'docs': {'.md'}, 'tests': {'.py', '.ps1', '.html', '.cs'}, 'native': {'.cs'}}
 
