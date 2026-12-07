@@ -1,0 +1,7 @@
+{
+  "uv_version": "0.13.0",
+  "uv_url": "https://files.pythonhosted.org/packages/b2/00/73abae6cafcdb868d42b2c71bf12c9c2eb06a8d229a09569760c41b7948d/uv-0.13.0-py3-none-win_amd64.whl",
+  "uv_sha256": "0367b4e0ae4dcef32da4aa2ad2f3853b6ad81d50c187abe50d343d892b8fea21",
+  "python_version": "3.12.14",
+  "python_source": "Astral python-build-standalone; URL and SHA256 are pinned in uv 0.13.0's embedded managed-Python download catalog. uv verifies the archive checksum."
+}

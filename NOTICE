@@ -1,0 +1,7 @@
+Windows Computer MCP
+Copyright (c) 2026 Normalzero1. Project code is licensed under MIT (see LICENSE).
+
+Python and third-party libraries retain their respective licenses. This source
+snapshot does not bundle dependency binaries or credentials. When distributing
+frozen applications, run scripts/collect-notices.py and retain the generated
+THIRD_PARTY_NOTICES directory alongside the binaries.

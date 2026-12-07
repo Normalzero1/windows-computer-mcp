@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windows-computer-mcp"
+version = "0.4.5"
+description = "Managed Windows and browser automation MCP server for LAN and Tailscale"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "mcp==1.30.0", "starlette==1.7.0", "uvicorn==0.54.0", "httpx==0.28.1",
+  "playwright==1.63.0", "pywinauto==0.6.9", "pywin32==312; sys_platform == 'win32'",
+  "pillow==12.3.0", "psutil==7.2.2"
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1", "pytest-asyncio==1.4.0"]
+
+[project.scripts]
+windows-computer-mcp = "windows_computer_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+windows_computer_mcp = ["web/*.html", "web/*.css", "web/*.js", "client_web/*.html", "client_web/*.css", "client_web/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["desktop: requires an interactive Windows desktop", "browser: requires installed Chromium"]

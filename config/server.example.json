@@ -1,0 +1,11 @@
+{
+  "bind_address": "100.101.0.10",
+  "allowed_client_ips": ["100.101.0.20"],
+  "port": 8765,
+  "token_file": "C:\\MCP\\WindowsComputer\\shared\\secret\\token.txt",
+  "data_dir": "C:\\MCP\\WindowsComputer\\shared\\data",
+  "headless": false,
+  "allowed_apps": {
+    "notepad": {"executable": "C:\\Windows\\System32\\notepad.exe", "args": []}
+  }
+}

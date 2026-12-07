@@ -1,0 +1,5 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>MCP test</title>
+<label>이름 <input id="name"></label><button id="save" onclick="document.querySelector('#result').textContent=document.querySelector('#name').value">저장</button>
+<p id="result" role="status"></p><select id="choice"><option value="a">Alpha</option><option value="b">Beta</option></select>
+<div style="height:2000px"></div><button id="bottom">아래</button>
+<script>console.error('fixture diagnostic');setTimeout(()=>{let b=document.createElement('button');b.id='late';b.textContent='준비됨';b.onclick=()=>document.querySelector('#result').textContent='late done';document.body.prepend(b)},200);</script></html>
